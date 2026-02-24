@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(where:*)",
+      "Bash(cmake:*)",
+      "Bash(mingw32-make:*)",
+      "Bash(git submodule status)",
+      "Bash(git fsck --full)",
+      "Bash(powershell -Command \"Move-Item -Path .git -Destination .git.backup -Force\")",
+      "Bash(git init)"
+    ],
+    "additionalDirectories": [
+      "d:\\Code_Data\\UI\\lvgl\\v9\\lv_port_pc_vscode\\.git"
+    ]
+  }
+}

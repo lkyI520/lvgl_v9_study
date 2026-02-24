@@ -1,0 +1,115 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+	],
+	"extensions": {
+		"recommendations": [
+			"ms-vscode.cpptools",
+			"ms-vscode.cpptools-themes",
+			"ms-vscode.cmake-tools"
+		],
+		"unwantedRecommendations": []
+	},
+	"settings": {
+		"files.trimTrailingWhitespace": true,
+		"files.insertFinalNewline": true,
+		"files.trimFinalNewlines": true,
+		"cmake.configureOnOpen": true,
+		"editor.tabSize": 4,
+		"editor.insertSpaces": true,  // 必须添加这行
+		"files.associations": {
+			"glob.h": "c",
+			"lvgl.h": "c"
+		},
+		// 添加以下CMake配置
+		"cmake.generator": "MinGW Makefiles",
+		"cmake.configureSettings": {
+			"CMAKE_C_COMPILER": "C:/mingw64/bin/gcc.exe",
+			"CMAKE_CXX_COMPILER": "C:/mingw64/bin/g++.exe"
+		},
+		"cmake.preferredGenerators": ["MinGW Makefiles"],
+		"cmake.configureEnvironment": {
+			"PATH": "${env:PATH};C:/mingw64/bin"
+		}
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "Build",
+				"command": "mingw32-make",  // 改这里：cmake -> mingw32-make
+				"args": [
+					"-j32"  // 添加并行编译
+				],
+				"options": {
+					"cwd": "${command:cmake.buildDirectory}"
+				},
+				"group": {
+					"kind": "build",
+					"isDefault": true
+				},
+				"problemMatcher": {
+					"owner": "cpp",
+					"fileLocation": ["relative", "${workspaceFolder}"],
+					"pattern": {
+						"regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+						"file": 1,
+						"line": 2,
+						"column": 3,
+						"severity": 4,
+						"message": 5
+					}
+				}
+			},
+			{
+				"label": "Build and Run",
+				"type": "shell",
+				"command": "${workspaceFolder}/bin/main",8
+				"group": {
+					"kind": "test",
+					"isDefault": true
+				},
+				"dependsOn": "Build"
+			}
+		]
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"name": "Debug LVGL demo with gdb",
+				"type": "cppdbg",
+				"request": "launch",
+				"program": "${workspaceFolder}/bin/main",
+				"args": [],
+				"cwd": "${workspaceFolder}",
+				"preLaunchTask": "Build",
+				"stopAtEntry": false,
+				"linux": {
+					"MIMode": "gdb",
+					"miDebuggerPath": "/usr/bin/gdb"
+				},
+				"osx": {
+					"MIMode": "lldb"
+				},
+				"windows": {
+					"MIMode": "gdb",
+					"miDebuggerPath": "C:/mingw64/bin/gdb.exe"  // 改这里：MinGw -> mingw64
+				}
+			},
+			{
+				"name": "Debug LVGL demo with LLVM",
+				"type": "cppdbg",
+				"request": "launch",
+				"program": "${workspaceFolder}/bin/main",
+				"args": [],
+				"cwd": "${workspaceFolder}",
+				"preLaunchTask": "Build",
+				"stopAtEntry": false,
+				"MIMode": "lldb"
+			}
+		]
+	}
+}
